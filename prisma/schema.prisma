@@ -1,0 +1,46 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+  output = "../generated/prisma/client"
+  
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model User {
+  id       String    @id @default(cuid())
+  email    String    @unique
+  password String
+  role     String    @default("member") // "member" | "admin"
+  projects Project[] // projects this member is assigned to
+}
+
+model Project {
+  id                 String   @id @default(cuid())
+  title              String
+  description        String
+  techStack          String
+  imageUrl           String?
+  siteUrl            String?
+  status             String   @default("in-progress") // "in-progress" | "completed"
+  note               String?  // current status note from members
+  visibleOnPortfolio Boolean  @default(false) // admin controls this
+  members            User[]   // assigned members
+  createdAt          DateTime @default(now())
+}
+
+model Event {
+  id          String   @id @default(cuid())
+  title       String
+  description String
+  date        DateTime
+  location    String?
+  category    String?
+  createdAt   DateTime @default(now())
+}
